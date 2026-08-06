@@ -233,14 +233,14 @@ class ImageProcessor(object):
             if exif is not None:
                 for tag, value in list(exif.items()):
                     decoded = ExifTags.TAGS.get(tag, tag)
-                    if decoded in ('DateTimeOriginal', 'DateTimeDigitized'):
+                    if decoded == 'DateTimeOriginal':
                         try:
                             if isinstance(value, tuple):
                                 value = value[0]
                             self.dates[src] = datetime.datetime.strptime(
                                 value, '%Y:%m:%d %H:%M:%S')
                             break
-                        except ValueError:  # Invalid EXIF date.
+                        except ValueError:
                             pass
         if src not in self.dates:
             self.dates[src] = datetime.datetime.fromtimestamp(
