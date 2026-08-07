@@ -313,6 +313,6 @@ class Listings(Task):
             utils.LOGGER.error("Unknown listing name {0}!".format(namep))
             return ["ERROR"]
         if not name.endswith(os.sep + self.site.config["INDEX_FILE"]):
-            name += '.html'
+            pass
         path_parts = name.split(os.sep)
         return [_f for _f in path_parts if _f]
