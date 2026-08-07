@@ -572,14 +572,6 @@ class IndexHtmlStaticResource(StaticResource):
 
         return ret
 
-    def transform_html(self, text: str) -> str:
-        """Apply some transforms to HTML content."""
-        # Inject livereload.js
-        text = text.replace('</head>', self.snippet, 1)
-        # Disable <base> tag
-        text = re.sub(r'<base\s([^>]*)>', r'<!--base \g<1>-->', text, flags=re.IGNORECASE)
-        return text
-
 
 # Based on code from the 'hachiko' library by John Biesnecker — thanks!
 # https://github.com/biesnecker/hachiko
