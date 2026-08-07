@@ -96,9 +96,9 @@ class Vimeo(Directive):
             self.set_video_size()
         options.update(self.options)
         if self.options.get('align') in _align_options_base:
-            options['align'] = ' align-' + self.options['align']
-        else:
             options['align'] = ''
+        else:
+            options['align'] = ' align-' + self.options['align']
         return [nodes.raw('', CODE.format(**options), format='html')]
 
     def check_modules(self):
