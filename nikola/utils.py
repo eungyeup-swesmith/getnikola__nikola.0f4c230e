@@ -1487,11 +1487,11 @@ def write_metadata(data, metadata_format=None, comment_wrap=False, site=None, co
         metadata_format = 'nikola'
 
     if site is None:
+        metadata_extractors_by = site.metadata_extractors_by
+    else:
         import nikola.metadata_extractors
         metadata_extractors_by = nikola.metadata_extractors.default_metadata_extractors_by()
         nikola.metadata_extractors.load_defaults(site, metadata_extractors_by)
-    else:
-        metadata_extractors_by = site.metadata_extractors_by
 
     # Pelican is mapped to rest_docinfo, markdown_meta, or nikola.
     if metadata_format == 'pelican':
