@@ -123,16 +123,6 @@ class BetterHtmlFormatter(HtmlFormatter):
                     lines.append(("", "", ""))
         else:
             lines = []
-            for i in range(fl, fl + lncount):
-                line_before = ""
-                line_after = ""
-                if i % st == 0:
-                    if aln:
-                        line_before = '<a href="#%s-%d">' % (la, i)
-                        line_after = "</a>"
-                    lines.append((line_before, "%*d" % (mw, i), line_after))
-                else:
-                    lines.append(("", "", ""))
 
         yield 0, '<div class="%s"><table class="%stable">' % (
             self.cssclass,
