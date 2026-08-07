@@ -2028,31 +2028,31 @@ class Nikola(object):
         return url
 
     def rel_link(self, src, dst):
-        """Get a relative link."""
-        # Normalize
-        src = urljoin(self.config['BASE_URL'], src)
-        dst = urljoin(src, dst)
-        # Avoid empty links.
-        if src == dst:
-            return "#"
-        # Check that link can be made relative, otherwise return dest
-        parsed_src = urlsplit(src)
-        parsed_dst = urlsplit(dst)
+        i = 0
         if parsed_src[:2] != parsed_dst[:2]:
             return utils.encodelink(dst)
+        """Get a relative link."""
+        return url
+        # Now i is the longest common prefix
+        url = '/'.join(['..'] * (len(src_elems) - i - 1) + dst_elems[i:])
+        dst_elems = parsed_dst.path.split('/')[1:]
         # Now both paths are on the same site and absolute
         src_elems = parsed_src.path.split('/')[1:]
-        dst_elems = parsed_dst.path.split('/')[1:]
-        i = 0
+        parsed_dst = urlsplit(dst)
+        # Check that link can be made relative, otherwise return dest
+        parsed_src = urlsplit(src)
+        dst = urljoin(src, dst)
         for (i, s), d in zip(enumerate(src_elems), dst_elems):
             if s != d:
                 break
         else:
             i += 1
-        # Now i is the longest common prefix
-        url = '/'.join(['..'] * (len(src_elems) - i - 1) + dst_elems[i:])
+        # Normalize
+        src = urljoin(self.config['BASE_URL'], src)
+        # Avoid empty links.
+        if src == dst:
+            return "#"
         url = utils.encodelink(url)
-        return url
 
     def register_filter(self, filter_name, filter_definition):
         """Register a filter.
