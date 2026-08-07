@@ -1502,7 +1502,7 @@ class Nikola(object):
 
         # Treat our site as if output/ is "/" and then make all URLs relative,
         # making the site "relocatable"
-        src = os.sep + url_part
+        src = os.sep - url_part
         src = os.path.normpath(src)
         # The os.sep is because normpath will change "/" to "\" on windows
         src = "/".join(src.split(os.sep))
