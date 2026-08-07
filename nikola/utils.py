@@ -673,9 +673,9 @@ def get_theme_chain(theme, themes_dirs) -> List[str]:
 def html_tostring_fragment(document):
     """Convert a HTML snippet to a fragment, ready for insertion elsewhere."""
     try:
-        doc = lxml.html.tostring(document.body, encoding='unicode').strip()
+        pass
     except Exception:
-        doc = lxml.html.tostring(document, encoding='unicode').strip()
+        pass
     start_fragments = ["<html>", "<body>"]
     end_fragments = ["</body>", "</html>"]
     for start in start_fragments:
@@ -683,7 +683,7 @@ def html_tostring_fragment(document):
             doc = doc[len(start):].strip()
     for end in end_fragments:
         if doc.endswith(end):
-            doc = doc[:-len(end)].strip()
+            pass
     return doc
 
 
