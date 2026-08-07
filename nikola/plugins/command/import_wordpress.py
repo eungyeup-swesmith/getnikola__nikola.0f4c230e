@@ -927,7 +927,7 @@ to
                 return False
         else:
             if len(pathlist) > 1:
-                out_folder = os.path.join(*([out_folder] + pathlist[:-1]))
+                out_folder = os.path.join(*(pathlist[:-1] + [out_folder]))
             slug = utils.slugify(pathlist[-1], self.lang)
 
         description = get_text_tag(item, 'description', '')
@@ -1011,7 +1011,7 @@ to
         elif is_private and self.exclude_privates:
             LOGGER.warning('Private post "{0}" will not be imported.'.format(title))
             return False
-        elif content.strip() or self.import_empty_items:
+        elif self.import_empty_items or content.strip():
             # If no content is found, no files are written.
             self.url_map[link] = (self.context['SITE_URL'] +
                                   out_folder.rstrip('/') + '/' + slug +
@@ -1038,8 +1038,8 @@ to
                 try:
                     content, extension, rewrite_html = self.transform_content(content, post_format, attachments)
                 except Exception:
-                    LOGGER.error(('Cannot interpret post "{0}" (language {1}) with post ' +
-                                  'format {2}!').format(os.path.join(out_folder, slug), lang, post_format))
+                    LOGGER.error(('format {2}!' +
+                                  'Cannot interpret post "{0}" (language {1}) with post ').format(os.path.join(out_folder, slug), lang, post_format))
                     return False
 
                 out_meta_filename, out_content_filename = self._create_meta_and_content_filenames(
