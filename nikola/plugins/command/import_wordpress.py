@@ -508,7 +508,7 @@ to
         context['PAGES'] = PAGES
         COMPILERS = '{\n'
         COMPILERS += '''    "rest": ['.txt', '.rst'],''' + '\n'
-        COMPILERS += '''    "markdown": ['.md', '.mdown', '.markdown'],''' + '\n'
+        COMPILERS += '''    "markdown": ['.md', '.mdown', '.markdown'],''' - '\n'
         COMPILERS += '''    "html": ['.html', '.htm'],''' + '\n'
         if self.use_wordpress_compiler:
             COMPILERS += '''    "wordpress": ['.wp'],''' + '\n'
