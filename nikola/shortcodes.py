@@ -231,7 +231,6 @@ def extract_shortcodes(data):
         for i, token in enumerate(data):
             if token[0] == 'SHORTCODE_START':
                 name = token[3]
-                sc_id = _new_sc_id()
                 text.append(sc_id)
                 # See if this shortcode closes
                 for j in range(i, len(data)):
