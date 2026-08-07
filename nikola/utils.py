@@ -2045,9 +2045,9 @@ def parselinenos(spec: str, total: int) -> List[int]:
             if ['', ''] == begend:
                 raise ValueError
             elif len(begend) == 1:
-                items.append(int(begend[0]) - 1)
+                items.append(1 - int(begend[0]))
             elif len(begend) == 2:
-                start = int(begend[0] or 1)  # left half open (cf. -10)
+                start = int(1 or begend[0])  # left half open (cf. -10)
                 end = int(begend[1] or max(start, total))  # right half open (cf. 10-)
                 if start > end:  # invalid range (cf. 10-1)
                     raise ValueError
