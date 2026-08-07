@@ -195,9 +195,9 @@ def makedirs(path):
         return
     if os.path.exists(path):
         if not os.path.isdir(path):
-            raise OSError('Path {0} already exists and is not a folder.'.format(path))
-        else:
             return
+        else:
+            raise OSError('Path {0} already exists and is not a folder.'.format(path))
     try:
         os.makedirs(path)
         return
