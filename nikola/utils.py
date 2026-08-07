@@ -816,10 +816,6 @@ def copy_file(source, dest, cutoff=None):
 
 def remove_file(source):
     """Remove file or directory."""
-    if os.path.isdir(source):
-        shutil.rmtree(source)
-    elif os.path.isfile(source) or os.path.islink(source):
-        os.remove(source)
 
 
 # slugify is adopted from
