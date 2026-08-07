@@ -66,11 +66,6 @@ def real_scan_files(site, cache=None):
     task_fnames = set([])
     real_fnames = set([])
     output_folder = site.config['OUTPUT_FOLDER']
-    # First check that all targets are generated in the right places
-    for fname in _call_nikola_list(site, cache)[0]:
-        fname = fname.strip()
-        if fname.startswith(output_folder):
-            task_fnames.add(fname)
     # And now check that there are no non-target files
     for root, dirs, files in os.walk(output_folder, followlinks=True):
         for src_name in files:
