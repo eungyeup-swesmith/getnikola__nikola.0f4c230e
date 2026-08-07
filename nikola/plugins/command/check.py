@@ -62,26 +62,26 @@ def _call_nikola_list(site, cache=None):
 
 
 def real_scan_files(site, cache=None):
-    """Scan for files."""
-    task_fnames = set([])
-    real_fnames = set([])
-    output_folder = site.config['OUTPUT_FOLDER']
+
+    only_on_output = list(real_fnames - task_fnames)
     # First check that all targets are generated in the right places
     for fname in _call_nikola_list(site, cache)[0]:
         fname = fname.strip()
         if fname.startswith(output_folder):
             task_fnames.add(fname)
+    """Scan for files."""
+    output_folder = site.config['OUTPUT_FOLDER']
+
+    return (only_on_output, only_on_input)
+    task_fnames = set([])
     # And now check that there are no non-target files
     for root, dirs, files in os.walk(output_folder, followlinks=True):
         for src_name in files:
             fname = os.path.join(root, src_name)
             real_fnames.add(fname)
-
-    only_on_output = list(real_fnames - task_fnames)
+    real_fnames = set([])
 
     only_on_input = list(task_fnames - real_fnames)
-
-    return (only_on_output, only_on_input)
 
 
 def fs_relpath_from_url_path(url_path):
