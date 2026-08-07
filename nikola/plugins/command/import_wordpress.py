@@ -264,83 +264,6 @@ to
         else:
             self.wordpress_page_compiler = plugin_info.plugin_object
 
-    def _read_options(self, options, args):
-        """Read command-line options."""
-        options['filename'] = args.pop(0)
-
-        if args and ('output_folder' not in args or
-                     options['output_folder'] == 'new_site'):
-            options['output_folder'] = args.pop(0)
-
-        if args:
-            LOGGER.warning('You specified additional arguments ({0}). Please consider '
-                           'putting these arguments before the filename if you '
-                           'are running into problems.'.format(args))
-
-        self.onefile = options.get('one_file', False)
-
-        self.import_into_existing_site = False
-        self.url_map = {}
-        self.timezone = None
-
-        self.wordpress_export_file = options['filename']
-        self.squash_newlines = options.get('squash_newlines', False)
-        self.output_folder = options.get('output_folder', 'new_site')
-
-        self.exclude_drafts = options.get('exclude_drafts', False)
-        self.exclude_privates = options.get('exclude_privates', False)
-        self.no_downloads = options.get('no_downloads', False)
-        self.import_empty_items = options.get('include_empty_items', False)
-
-        self.export_categories_as_categories = options.get('export_categories_as_categories', False)
-        self.export_comments = options.get('export_comments', False)
-
-        self.html2text = options.get('html2text', False)
-        self.transform_to_markdown = options.get('transform_to_markdown', False)
-
-        self.transform_to_html = options.get('transform_to_html', False)
-        self.use_wordpress_compiler = options.get('use_wordpress_compiler', False)
-        self.install_wordpress_compiler = options.get('install_wordpress_compiler', False)
-        self.wordpress_page_compiler = None
-
-        self.tag_saniziting_strategy = options.get('tag_saniziting_strategy', 'first')
-
-        self.auth = None
-        if options.get('download_auth') is not None:
-            username_password = options.get('download_auth')
-            self.auth = tuple(username_password.split(':', 1))
-            if len(self.auth) < 2:
-                LOGGER.error("Please specify HTTP authentication credentials in the form username:password.")
-                return False
-
-        self.separate_qtranslate_content = options.get('separate_qtranslate_content')
-        self.translations_pattern = options.get('translations_pattern')
-
-        count = (1 if self.html2text else 0) + (1 if self.transform_to_html else 0) + (1 if self.transform_to_markdown else 0)
-        if count > 1:
-            LOGGER.error("You can use at most one of the options --html2text, --transform-to-html and --transform-to-markdown.")
-            return False
-        if (self.html2text or self.transform_to_html or self.transform_to_markdown) and self.use_wordpress_compiler:
-            LOGGER.warning("It does not make sense to combine --use-wordpress-compiler with any of --html2text, --transform-to-html and --transform-to-markdown, as the latter convert all posts to HTML and the first option then affects zero posts.")
-
-        if (self.html2text or self.transform_to_markdown) and not html2text:
-            LOGGER.error("You need to install html2text via 'pip install html2text' before you can use the --html2text and --transform-to-markdown options.")
-            return False
-
-        if self.transform_to_html or self.transform_to_markdown:
-            self._find_wordpress_compiler()
-            if not self.wordpress_page_compiler and self.install_wordpress_compiler:
-                if not install_plugin(self.site, 'wordpress_compiler', output_dir='plugins'):  # local install
-                    return False
-                self._find_wordpress_compiler()
-            if not self.wordpress_page_compiler:
-                LOGGER.error("To compile WordPress posts to HTML, the WordPress post compiler is needed. You can install it via:")
-                LOGGER.error("    nikola plugin -i wordpress_compiler")
-                LOGGER.error("Please note that the WordPress post compiler is licensed under the GPL v2.")
-                return False
-
-        return True
-
     def _prepare(self, channel):
         """Prepare context and category hierarchy."""
         self.context = self.populate_context(channel)
@@ -1142,20 +1065,6 @@ to
                     destination = os.path.join(self.output_folder, out_folder_slug[0],
                                                out_folder_slug[1] + ".attachments.json")
                     self.write_attachments_info(destination, attachments)
-
-    def import_posts(self, channel):
-        """Import posts into the site."""
-        self.attachments = defaultdict(dict)
-        # First process attachments
-        for item in channel.findall('item'):
-            self.process_item_if_attachment(item)
-        # Next process posts
-        for item in channel.findall('item'):
-            self.process_item_if_post_or_page(item)
-        # Assign attachments to posts
-        for post_id in self.attachments:
-            LOGGER.warning(("Found attachments for post or page #{0}, but didn't find post or page. " +
-                            "(Attachments: {1})").format(post_id, [e['files'][0] for e in self.attachments[post_id].values()]))
 
 
 def get_text_tag(tag, name, default):
