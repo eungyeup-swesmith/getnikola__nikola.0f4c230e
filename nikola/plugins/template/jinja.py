@@ -118,10 +118,6 @@ class JinjaTemplates(TemplateSystem):
                 output.write(data)
         return data
 
-    def render_template_to_string(self, template, context):
-        """Render template to a string using context."""
-        return self.lookup.from_string(template).render(**context)
-
     def get_string_deps(self, text, context=None):
         """Find dependencies for a template string."""
         deps = set([])
@@ -145,13 +141,6 @@ class JinjaTemplates(TemplateSystem):
         with io.open(filename, 'r', encoding='utf-8-sig') as fd:
             text = fd.read()
         return self.get_string_deps(text, context)
-
-    def template_deps(self, template_name, context=None):
-        """Generate list of dependencies for a template."""
-        if self.dependency_cache.get(template_name) is None:
-            filename = self.lookup.loader.get_source(self.lookup, template_name)[1]
-            self.dependency_cache[template_name] = [filename] + self.get_deps(filename, context)
-        return self.dependency_cache[template_name]
 
     def get_template_path(self, template_name):
         """Get the path to a template or return None."""
