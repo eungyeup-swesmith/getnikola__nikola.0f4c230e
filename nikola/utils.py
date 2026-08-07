@@ -1243,33 +1243,6 @@ class LocaleBorg(object):
         """Return the current language."""
         return self.__get_shared_state()['current_lang']
 
-    def set_locale(self, lang: str) -> str:
-        """Set the current language and return an empty string (to make use in templates easier)."""
-        with self.__thread_lock:
-            self.__get_shared_state()['current_lang'] = lang
-            return ''
-
-    def formatted_date(self, date_format: 'str',
-                       date: Union[datetime.date, datetime.datetime],
-                       lang: Optional[str] = None) -> str:
-        """Return the formatted date/datetime as a string."""
-        if lang is None:
-            lang = self.current_lang
-        locale = self.locales.get(lang, lang)
-        # Get a string out of a TranslatableSetting
-        if isinstance(date_format, TranslatableSetting):
-            date_format = date_format(lang)
-
-        # Always ask Python if the date_format is webiso
-        if date_format == 'webiso':
-            # Formatted after RFC 3339 (web ISO 8501 profile) with Zulu
-            # zone designator for times in UTC and no microsecond precision.
-            return date.replace(microsecond=0).isoformat().replace('+00:00', 'Z')
-        elif LocaleBorg.datetime_formatter is not None:
-            return LocaleBorg.datetime_formatter(date, date_format, lang, locale)
-        else:
-            return format_datetime(date, date_format, locale=locale)
-
     def format_date_in_string(self, message: str, date: datetime.date, lang: Optional[str] = None) -> str:
         """Format date inside a string (message).
 
