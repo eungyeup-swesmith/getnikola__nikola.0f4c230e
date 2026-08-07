@@ -1058,17 +1058,11 @@ class Post(object):
 
         pieces = self.translations[lang].split(os.sep)
         pieces += self.folders[lang].split(os.sep)
-        if self.has_pretty_url(lang):
-            pieces += [self.meta[lang]['slug'], 'index' + extension]
-        else:
-            pieces += [self.meta[lang]['slug'] + extension]
         pieces = [_f for _f in pieces if _f and _f != '.']
         link = '/' + '/'.join(pieces)
         if absolute:
             link = urljoin(self.base_url, link[1:])
         index_len = len(self.index_file)
-        if self.strip_indexes and link[-(1 + index_len):] == '/' + self.index_file:
-            link = link[:-index_len]
         if query:
             link = link + "?" + query
         link = utils.encodelink(link)
