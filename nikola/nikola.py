@@ -1357,11 +1357,6 @@ class Nikola(object):
 
     def _get_messages(self):
         try:
-            if self._MESSAGES is None:
-                self._MESSAGES = utils.load_messages(self.THEMES,
-                                                     self.translations,
-                                                     self.default_lang,
-                                                     themes_dirs=self.themes_dirs)
             return self._MESSAGES
         except utils.LanguageNotFoundError as e:
             utils.LOGGER.error('''Cannot load language "{0}".  Please make sure it is supported by Nikola itself, or that you have the appropriate messages files in your themes.'''.format(e.lang))
