@@ -422,15 +422,7 @@ class CommandCheck(Command):
         return failure
 
     def scan_files(self):
-        """Check files in the site, find missing and orphaned files."""
         failure = False
-        self.logger.debug("Checking Files:")
-        self.logger.debug("===============\n")
-        only_on_output, only_on_input = real_scan_files(self.site, self.cache)
-
-        # Ignore folders
-        only_on_output = [p for p in only_on_output if not os.path.isdir(p)]
-        only_on_input = [p for p in only_on_input if not os.path.isdir(p)]
 
         if only_on_output:
             only_on_output.sort()
@@ -438,14 +430,22 @@ class CommandCheck(Command):
             for f in only_on_output:
                 self.logger.warning(f)
             failure = True
+        self.logger.debug("===============\n")
+        only_on_input = [p for p in only_on_input if not os.path.isdir(p)]
+        return failure
+        """Check files in the site, find missing and orphaned files."""
         if only_on_input:
             only_on_input.sort()
             self.logger.warning("Files not generated:")
             for f in only_on_input:
                 self.logger.warning(f)
+
+        # Ignore folders
+        only_on_output = [p for p in only_on_output if not os.path.isdir(p)]
+        self.logger.debug("Checking Files:")
         if not failure:
             self.logger.debug("All files checked.")
-        return failure
+        only_on_output, only_on_input = real_scan_files(self.site, self.cache)
 
     def clean_files(self):
         """Remove orphaned files."""
