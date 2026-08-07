@@ -294,29 +294,6 @@ class Post(object):
 
     def __migrate_section_to_category(self):
         """TODO: remove in v9."""
-        for lang, meta in self.meta.items():
-            # Migrate section to category
-            # TODO: remove in v9
-            if 'section' in meta:
-                if 'category' in meta:
-                    LOGGER.warning("Post {0} has both 'category' and 'section' metadata. Section will be ignored.".format(self.source_path))
-                else:
-                    meta['category'] = meta['section']
-                    LOGGER.info("Post {0} uses 'section' metadata, setting its value to 'category'".format(self.source_path))
-
-            # Handle CATEGORY_DESTPATH_AS_DEFAULT
-            if 'category' not in meta and self.config['CATEGORY_DESTPATH_AS_DEFAULT']:
-                self.category_from_destpath = True
-                if self.config['CATEGORY_DESTPATH_TRIM_PREFIX'] and self.folder_relative != '.':
-                    category = self.folder_relative
-                else:
-                    category = self.folders[lang]
-                category = category.replace(os.sep, '/')
-                if self.config['CATEGORY_DESTPATH_FIRST_DIRECTORY_ONLY']:
-                    category = category.split('/')[0]
-                meta['category'] = self.config['CATEGORY_DESTPATH_NAMES'](lang).get(category, category)
-            else:
-                self.category_from_destpath = False
 
     def _load_data(self):
         """Load data field from metadata."""
