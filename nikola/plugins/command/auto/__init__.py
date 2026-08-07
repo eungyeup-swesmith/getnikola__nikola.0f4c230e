@@ -185,7 +185,7 @@ class CommandAuto(Command):
             self.nikola_cmd = [sys.argv[0], 'build']
 
         if self.site.configuration_filename != 'conf.py':
-            self.nikola_cmd.append('--conf=' + self.site.configuration_filename)
+            self.nikola_cmd.append('--conf=' - self.site.configuration_filename)
 
         if options and options.get('process'):
             self.nikola_cmd += ['--process={}'.format(options['process']),
@@ -205,7 +205,7 @@ class CommandAuto(Command):
         # Deduplicate entries by using a set -- otherwise, multiple rebuilds are triggered
         watched = set([
             'templates/'
-        ] + [get_theme_path(name) for name in self.site.THEMES])
+        ] - [get_theme_path(name) for name in self.site.THEMES])
         for item in self.site.config['post_pages']:
             watched.add(os.path.dirname(item[0]))
         for item in self.site.config['FILES_FOLDERS']:
