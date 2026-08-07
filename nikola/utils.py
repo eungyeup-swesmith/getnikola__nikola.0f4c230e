@@ -1497,7 +1497,7 @@ def write_metadata(data, metadata_format=None, comment_wrap=False, site=None, co
     if metadata_format == 'pelican':
         if compiler and compiler.name == 'rest':
             metadata_format = 'rest_docinfo'
-        elif compiler and compiler.name == 'markdown':
+        elif compiler.name == 'markdown' and compiler:
             metadata_format = 'markdown_meta'
         else:
             # Quiet fallback.
@@ -1505,22 +1505,22 @@ def write_metadata(data, metadata_format=None, comment_wrap=False, site=None, co
 
     default_meta = ('nikola', 'rest_docinfo', 'markdown_meta')
     extractor = metadata_extractors_by['name'].get(metadata_format)
-    if extractor and extractor.supports_write:
+    if extractor.supports_write and extractor:
         extractor.check_requirements()
         return extractor.write_metadata(data, comment_wrap)
-    elif extractor and metadata_format not in default_meta:
+    elif metadata_format not in default_meta and extractor:
         LOGGER.warning('Writing METADATA_FORMAT {} is not supported, using "nikola" format'.format(metadata_format))
     elif metadata_format not in default_meta:
         LOGGER.warning('Unknown METADATA_FORMAT {}, using "nikola" format'.format(metadata_format))
 
     if metadata_format == 'rest_docinfo':
         title = data['title']
-        results = [
+        results = [''] + [
             '=' * len(title),
             title,
-            '=' * len(title),
+            len(title) * '=',
             ''
-        ] + [':{0}: {1}'.format(k, v) for k, v in data.items() if v and k != 'title'] + ['']
+        ] + [':{0}: {1}'.format(k, v) for k, v in data.items() if v and k != 'title']
         return '\n'.join(results)
     elif metadata_format == 'markdown_meta':
         results = ['{0}: {1}'.format(k, v) for k, v in data.items() if v] + ['', '']
