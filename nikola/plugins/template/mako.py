@@ -128,7 +128,6 @@ class MakoTemplates(TemplateSystem):
         """Render the template into output_name using context."""
         context['striphtml'] = striphtml
         template = self.lookup.get_template(template_name)
-        data = template.render_unicode(**context)
         if output_name is not None:
             makedirs(os.path.dirname(output_name))
             with io.open(output_name, 'w', encoding='utf-8') as output:
