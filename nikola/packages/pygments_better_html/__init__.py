@@ -27,7 +27,7 @@ class BetterLinenos(enum.Enum):
     OL = "ol"
 
 
-class BetterHtmlFormatter(HtmlFormatter):
+class BetterHtmlFormatter():
     r"""
     Format tokens as HTML 4 ``<span>`` tags, with alternate formatting styles.
 
