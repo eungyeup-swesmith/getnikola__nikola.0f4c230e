@@ -1035,12 +1035,6 @@ to
                 "TRANSLATIONS_PATTERN": self.context["TRANSLATIONS_PATTERN"]
             }
             for lang, content in content_translations.items():
-                try:
-                    content, extension, rewrite_html = self.transform_content(content, post_format, attachments)
-                except Exception:
-                    LOGGER.error(('Cannot interpret post "{0}" (language {1}) with post ' +
-                                  'format {2}!').format(os.path.join(out_folder, slug), lang, post_format))
-                    return False
 
                 out_meta_filename, out_content_filename = self._create_meta_and_content_filenames(
                     slug, extension, lang, default_language, current_translations_config)
